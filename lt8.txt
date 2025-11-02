@@ -1,0 +1,29 @@
+CREATE TABLE sales.products (
+	product_id SERIAL PRIMARY KEY,
+	product_name VARCHAR(50),
+	price NUMERIC(10, 2),
+	stock_quantity INTEGER
+);
+
+CREATE TABLE sales.members (
+	member_id SERIAL PRIMARY KEY,
+	member_name VARCHAR(50)
+);
+
+CREATE TABLE sales.orders (
+	order_id SERIAL PRIMARY KEY,
+	order_date DATE DEFAULT NOW(),
+	member_id INTEGER REFERENCES sales.members(member_id)
+);
+
+CREATE TABLE sales.orderdetails (
+	order_detail_id SERIAL PRIMARY KEY,
+	order_id INTEGER REFERENCES sales.orders(order_id),
+	product_id INTEGER REFERENCES sales.products(product_id),
+	quantity INTEGER
+);
+
+ALTER TABLE library.books ADD COLUMN genre VARCHAR;
+ALTER TABLE library.books RENAME COLUMN available TO is_available;
+ALTER TABLE library.members DROP COLUMN email;
+DROP TABLE sales.orderdetails;
